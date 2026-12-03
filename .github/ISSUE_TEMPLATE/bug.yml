@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a crash, error, or unexpected behavior.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Redact tenant data, account details, and tokens. Use the [private security form](https://github.com/clarkdickens/intercom-support/security/advisories/new) for suspected vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: Intercom build and operating system
+      placeholder: Preview release tag and OS version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Tell us which workflow you used. Use fictional data where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include any redacted error text and tell us how often the issue occurs.
+    validations:
+      required: true
