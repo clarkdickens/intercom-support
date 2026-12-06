@@ -1,14 +1,19 @@
 # Intercom Support
 
-Intercom is a Clark Dickens desktop preview for Microsoft 365 and Microsoft Purview administrators. It reads configuration and administrative metadata within the signed-in account’s access and lets you share selected captures with a local AI client through MCP.
+Intercom is a Clark Dickens desktop preview for Microsoft 365 and Microsoft Purview administrators. It reads configuration and administrative metadata within the signed-in account’s access. You review the data to share with your AI app.
 
 ## Downloads
 
-Get the signed preview for **Apple Silicon Macs** or **Windows x64** under Assets. Each ZIP has a matching SHA-256 checksum file. Release notes identify the build and include setup and verification steps. [Download Intercom](https://github.com/clarkdickens/intercom-support/releases)
+Get the signed preview for **Mac with Apple silicon** or **Windows x64**. The download page lists the current installers and their SHA-256 checksums. [Download Intercom](https://intercom365.com/#preview) · [Release notes](https://github.com/clarkdickens/intercom-support/releases)
+
+## Use Intercom with an AI app
+
+- **Live connection (MCP).** In the current download, choose **Connect an AI app** for a supported local AI app. Keep Intercom open and review incoming requests in **Requests**. [Connection setup](https://intercom365.com/docs/#mcp)
+- **Files and pasted requests.** The upcoming desktop preview adds an AI folder for local workspaces and a text attachment for chat apps such as ChatGPT and Microsoft 365 Copilot Chat. Paste the assistant’s follow-up request into **Requests** to review it. [File workflow](https://intercom365.com/docs/#ai-files)
 
 ## Bugs and support questions
 
-Search existing issues first. Use the bug report form for unexpected behavior and the support form for help with setup, sign-in, or using the preview. Include your build, operating system, and the affected workflow.
+Search existing issues first. Use the bug report form for unexpected behavior and the support form for help with setup, sign-in, or using the preview. Include your Intercom version, operating system, AI app, and whether you used a live connection or files. [Troubleshoot setup](https://intercom365.com/support/#ai-setup)
 
 Issues are public. Use fictional examples and remove tenant data, account details, access tokens, MCP pairing tokens, and private content from logs or screenshots. [Search issues](https://github.com/clarkdickens/intercom-support/issues) · [Open a bug report or support question](https://github.com/clarkdickens/intercom-support/issues/new/choose)
 
