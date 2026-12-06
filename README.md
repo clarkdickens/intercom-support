@@ -4,12 +4,12 @@ Intercom is a Clark Dickens desktop preview for Microsoft 365 and Microsoft Purv
 
 ## Downloads
 
-Get the signed preview for **Mac with Apple silicon** or **Windows x64**. The download page lists the current installers and their SHA-256 checksums. [Download Intercom](https://intercom365.com/#preview) · [Release notes](https://github.com/clarkdickens/intercom-support/releases)
+Get the signed preview for **Mac with Apple silicon** or **Windows x64**. The download page lists the current installers and their SHA-256 checksums. [Download Intercom](https://intercom365.com/#preview) · [26.12.06.1 release notes](https://github.com/clarkdickens/intercom-support/releases/tag/v26.12.06.1)
 
 ## Use Intercom with an AI app
 
-- **Live connection (MCP).** In the current download, choose **Connect an AI app** for a supported local AI app. Keep Intercom open and review incoming requests in **Requests**. [Connection setup](https://intercom365.com/docs/#mcp)
-- **Files and pasted requests.** The upcoming desktop preview adds an AI folder for local workspaces and a text attachment for chat apps such as ChatGPT and Microsoft 365 Copilot Chat. Paste the assistant’s follow-up request into **Requests** to review it. [File workflow](https://intercom365.com/docs/#ai-files)
+- **Live connection (MCP).** Choose **Connect an AI app** for a supported local AI app. Keep Intercom open and review incoming requests in **Requests**. [Connection setup](https://intercom365.com/docs/#mcp)
+- **AI Files.** Available on Mac and Windows from version 26.12.06.1. Choose **Use AI files** to save a folder for a local workspace or a text attachment for a chat app such as ChatGPT or Microsoft 365 Copilot Chat. In **Requests**, choose **Paste AI request** to review and approve a JSON request, then export the results back to that chat. [File workflow](https://intercom365.com/docs/#ai-files)
 
 ## Bugs and support questions
 
