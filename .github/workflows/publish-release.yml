@@ -1,0 +1,84 @@
+name: Publish signed Intercom release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: GitHub release tag with the signed installers and update packages
+        required: true
+        type: string
+
+concurrency:
+  group: publish-intercom-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  RELEASE_TAG: ${{ inputs.tag }}
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      snapshot: ${{ steps.prepare.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate both feeds and the checksum manifest
+        id: prepare
+        run: python3 scripts/publish_release.py prepare "$RELEASE_TAG"
+
+  signatures:
+    needs: prepare
+    strategy:
+      matrix:
+        include:
+          - platform: mac
+            runner: macos-26
+            python: python3
+          - platform: windows
+            runner: windows-latest
+            python: python
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate installer and update signatures
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          PYTHON: ${{ matrix.python }}
+          SNAPSHOT: ${{ needs.prepare.outputs.snapshot }}
+        run: |
+          "$PYTHON" scripts/publish_release.py "$PLATFORM" "$RELEASE_TAG" --snapshot "$SNAPSHOT"
+
+  publish:
+    needs: [prepare, signatures]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Publish the release and update the marketing catalog
+        env:
+          SNAPSHOT: ${{ needs.prepare.outputs.snapshot }}
+        run: |
+          python3 scripts/publish_release.py publish "$RELEASE_TAG" --snapshot "$SNAPSHOT"
+          if git diff --quiet -- downloads.json; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add downloads.json
+          git commit -m "Publish Intercom download catalog for $RELEASE_TAG"
+          git push origin HEAD:main
