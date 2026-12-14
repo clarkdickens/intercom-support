@@ -4,7 +4,7 @@ Intercom is a Clark Dickens desktop preview for Microsoft 365 and Microsoft Purv
 
 ## Downloads
 
-Get the signed preview for **Mac with Apple silicon** or **Windows x64**. The download page lists the current installers and their SHA-256 checksums. [Download Intercom](https://intercom365.com/#preview) · [26.12.06.1 release notes](https://github.com/clarkdickens/intercom-support/releases/tag/v26.12.06.1)
+Get the signed preview for **Mac with Apple silicon** or **Windows x64**. The download page lists the current installers and their SHA-256 checksums. [Download Intercom](https://intercom365.com/#preview) · [Release notes](https://github.com/clarkdickens/intercom-support/releases)
 
 ## Use Intercom with an AI app
 
