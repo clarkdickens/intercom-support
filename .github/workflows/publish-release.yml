@@ -19,7 +19,11 @@ env:
   RELEASE_TAG: ${{ inputs.tag }}
 
 jobs:
+  # GitHub hides draft releases from read-only tokens. These jobs only
+  # run on manual main dispatch and never persist checkout credentials.
   prepare:
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -34,6 +38,9 @@ jobs:
         run: python3 scripts/publish_release.py prepare "$RELEASE_TAG"
 
   signatures:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     needs: prepare
     strategy:
       matrix:

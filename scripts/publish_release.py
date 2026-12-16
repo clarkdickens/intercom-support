@@ -160,6 +160,8 @@ def main():
             directory = Path(temp)
             installer, package, _ = files[args.operation]
             download(args.tag, directory, (installer, package), assets)
+            # Native verifiers need only the files whose digests we checked.
+            os.environ.pop('GH_TOKEN', None)
             verifier = verify_mac if args.operation == 'mac' else verify_windows
             verifier(directory, directory / installer, directory / package, args.tag[1:])
         return
